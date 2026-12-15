@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profil Pribadiku</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+:root{--merah:#c92f43;--merah2:#e45a68;--merahgelap:#98283a;--pink:#fff0f1;--tinta:#292b3b;--abu:#85899a}
+*{box-sizing:border-box}
+body{margin:0;background:#fffaf9;color:var(--tinta);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;z-index:-1;border-radius:50%;pointer-events:none}
+body:before{width:440px;height:440px;right:-190px;top:-210px;background:#ffe3e6}
+body:after{width:360px;height:360px;left:-210px;bottom:-160px;background:#fff0e7}
+.hiasan{position:fixed;color:#e9a0a7;z-index:-1;font-size:24px;opacity:.55}
+.h1{top:26%;left:3%}.h2{right:5%;bottom:18%;font-size:32px}
+.halaman{max-width:1080px;margin:auto;padding:27px 25px 55px}
+nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:55px}
+.merek{display:flex;align-items:center;gap:10px;font:800 16px 'Plus Jakarta Sans',sans-serif}
+.logo{height:39px;width:39px;border-radius:13px;background:var(--merah);color:white;display:grid;place-items:center;font-size:19px;box-shadow:0 7px 17px #c92f4338}
+.label-nav{font-size:10px;color:#ad737a;letter-spacing:1.5px;font-weight:800}
+.pembuka{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;margin-bottom:43px}
+.tag{display:inline-flex;align-items:center;gap:7px;background:#ffeaec;color:var(--merahgelap);padding:8px 13px;border-radius:30px;font-size:10px;font-weight:800;letter-spacing:1px;margin-bottom:17px}
+h1{font:800 clamp(37px,6vw,62px)/1.06 'Plus Jakarta Sans',sans-serif;letter-spacing:-2.7px;margin:0 0 16px;color:var(--tinta)}
+h1 span{color:var(--merah)}
+.pembuka p{font-size:14px;line-height:1.85;color:var(--abu);max-width:460px;margin:0}
+.area-foto{min-height:270px;display:grid;place-items:center;position:relative}
+.bingkai{width:220px;height:255px;border-radius:115px 115px 27px 27px;background:linear-gradient(145deg,#f7b6bd,#c92f43);padding:9px;transform:rotate(3deg);box-shadow:0 18px 38px #c63b4b2c;position:relative}
+.foto{height:100%;width:100%;border-radius:108px 108px 20px 20px;background:#ffe8e9;display:grid;place-items:center;overflow:hidden;color:#c76b75;text-align:center;font-size:12px}
+.foto img{height:100%;width:100%;object-fit:cover}
+.foto .contoh{padding:15px}.foto .contoh b{display:block;font-size:43px;margin-bottom:8px}
+.stiker{position:absolute;background:white;padding:11px 15px;border-radius:14px;box-shadow:0 8px 22px #6e24301c;font:800 11px 'Plus Jakarta Sans',sans-serif;color:var(--merah);transform:rotate(-8deg);left:-30px;bottom:22px}
+.bintang{position:absolute;color:var(--merah2);font-size:28px}.bintang.a{right:33px;top:12px}.bintang.b{left:23px;top:48px;font-size:20px}
+.konten{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.kartu{background:white;border:1px solid #f3e8e8;border-radius:21px;padding:23px;box-shadow:0 12px 30px #682b3010}
+.judul-kartu{display:flex;align-items:center;gap:11px;margin-bottom:19px}
+.ikon{width:37px;height:37px;border-radius:12px;background:#ffedef;color:var(--merah);display:grid;place-items:center;font-size:17px}
+h2{font:800 16px 'Plus Jakarta Sans',sans-serif;margin:0}
+.keterangan{margin:3px 0 0;color:#a0a1ad;font-size:11px}
+.nama{background:linear-gradient(120deg,#b9273b,#e45a68);color:white;padding:21px;border-radius:17px;position:relative;overflow:hidden;margin-bottom:12px}
+.nama:after{content:"✦";position:absolute;font-size:100px;right:10px;top:-28px;color:#ffffff18}
+.label-data{font-size:9px;letter-spacing:1.5px;font-weight:800;opacity:.75;text-transform:uppercase;margin-bottom:8px}
+.isi-nama{font:800 22px/1.25 'Plus Jakarta Sans',sans-serif;max-width:90%;overflow-wrap:anywhere}
+.sekolah{background:#fff6f5;padding:17px;border-radius:15px}
+.sekolah .label-data{color:#b9787e;opacity:1}
+.isi-sekolah{font:700 15px 'Plus Jakarta Sans',sans-serif;color:#393243;overflow-wrap:anywhere}
+.data-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.data{padding:18px;border-radius:16px;background:#fff2f2;border:1px solid #ffe4e6}
+.data:nth-child(2){background:#fff8ef;border-color:#f9eddb}
+.data .label-data{color:#a17b7d;opacity:1}
+.nilai{font:800 25px 'Plus Jakarta Sans',sans-serif;color:var(--merahgelap)}
+.catatan{font-size:10px;color:#99919a;margin-top:3px}
+.kutipan{grid-column:1/-1;background:#292b3b;color:white;border-radius:20px;padding:22px 25px;display:flex;justify-content:space-between;align-items:center;gap:20px;position:relative;overflow:hidden}
+.kutipan:after{content:"";position:absolute;width:140px;height:140px;border:1px solid #ffffff20;border-radius:50%;right:45px;top:-90px;box-shadow:0 0 0 18px #ffffff08,0 0 0 36px #ffffff06}
+.kutipan p{margin:0;font:600 15px/1.6 'Plus Jakarta Sans',sans-serif}
+.kutipan small{display:block;color:#c4c3ce;font-size:10px;margin-top:7px}
+.tanda{font:800 50px Georgia;color:#f08089}
+footer{text-align:center;color:#a3a0a6;font-size:10px;margin-top:27px;letter-spacing:.5px}
+@media(max-width:720px){.halaman{padding:21px 16px 40px}nav{margin-bottom:35px}.pembuka{grid-template-columns:1fr;gap:8px;margin-bottom:28px}.area-foto{min-height:250px}.konten{grid-template-columns:1fr}.kutipan{grid-column:auto}.label-nav{display:none}}
+@media(max-width:390px){.bingkai{width:195px;height:230px}.isi-nama{font-size:19px}}
+@media print{body{background:white}.halaman{padding:0}nav,.pembuka,.kutipan,footer{display:none}.konten{display:block}.kartu{box-shadow:none;margin:12px}.hiasan{display:none}}
+</style>
+</head>
+<body>
+<span class="hiasan h1">✧</span><span class="hiasan h2">✿</span>
+<main class="halaman">
+  <nav>
+    <div class="merek"><div class="logo">♥</div> bernice's page</div>
+    <div class="label-nav">it's me!</div>
+  </nav>
+
+  <section class="pembuka">
+    <div>
+      <div class="tag">✦ HAY! HELLO! HELLO!</div>
+      <h1>Welcome <br>to <span>my profile!</span></h1>
+      <p>This is a page to get to know Bernice better. Here, you’ll find a bit of information about me and my identity as a student!</p>
+    </div>
+    <div class="area-foto">
+      <span class="bintang a">✦</span><span class="bintang b">✧</span>
+      <div class="bingkai">
+        <div class="foto">
+          <img src="WhatsApp Image 2026-12-15 at 12.54.07.jpeg" alt="Foto profil" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+          <div class="contoh" style="display:none"><b>☺</b>Foto kamu bisa diletakkan di sini</div>
+        </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="konten">
+    <article class="kartu">
+      <div class="judul-kartu"><div class="ikon">♡</div><div><h2>About me</h2><p class="keterangan">Let's be friends 🥺</p></div></div>
+      <div class="nama">
+        <div class="label-data">My full name is ..</div>
+        <!-- Ganti tulisan ini dengan nama lengkapmu -->
+        <div class="isi-nama">Bernice Candelle Lim</div>
+      </div>
+      <div class="sekolah">
+        <div class="label-data">My school is ..</div>
+        <!-- Ganti tulisan ini dengan nama sekolahmu -->
+        <div class="isi-sekolah">SMPK Mater Dei Pamulang</div>
+      </div>
+    </article>
+
+    <article class="kartu">
+      <div class="judul-kartu"><div class="ikon">✿</div><div><h2>My Student Data</h2><p class="keterangan">Come and see!</p></div></div>
+      <div class="data-grid">
+        <div class="data"><div class="label-data">CLASS</div><div class="nilai">VIII-A</div><div class="catatan"></div></div>
+        <div class="data"><div class="label-data">ATTENDANCE NUMBER</div><div class="nilai">06</div><div class="catatan"></div></div>
+      </div>
+    </article>
+
+    <div class="kutipan">
+      <div><p>"Wake up to reality; do not be deluded. Live in accordance with reality. The realistic person lives happily in this world and the next."</p><small>~ My motivation ~ </small></div>
+      <div class="tanda">”</div>
+    </div>
+  </section>
+  <footer>MADE WITH PASSION &nbsp; • &nbsp; this is my profile!?!</footer>
+</main>
+</body>
+</html>
